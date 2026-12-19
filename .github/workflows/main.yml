@@ -1,0 +1,20 @@
+name: Build StreetlampCones.asi
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 32-bit MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-i686
+      - name: Build
+        run: |
+          i686-w64-mingw32-g++ -O2 -shared -static -static-libgcc -static-libstdc++ -o StreetlampCones.asi StreetlampCones.cpp -Wl,--kill-at
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreetlampCones
+          path: |
+            StreetlampCones.asi
+            StreetlampCones.ini
